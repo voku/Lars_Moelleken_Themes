@@ -18,16 +18,6 @@
 .twinkle:nth-of-type(18n + 1) { animation-delay: -1.7s; }
 @keyframes twinkle { to { opacity: 0.1; } }
 
-.flame { animation: flicker 0.24s steps(2, jump-none) infinite; }
-.flame-b { animation-delay: -0.12s; }
-@keyframes flicker { from { opacity: 0.95; } to { opacity: 0.25; } }
-
-.lightning { opacity: 0; animation: lightning 9s linear infinite; }
-@keyframes lightning {
-  0%, 60%, 61.4%, 62.6%, 65%, 100% { opacity: 0; }
-  60.4%, 61%, 61.8%, 62.2% { opacity: 1; }
-}
-
 /* Retro: the ░ pattern of a text-mode desktop */
 .dos-desktop {
   position: absolute;
