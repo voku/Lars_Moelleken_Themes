@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { motion, useMotionValue, useSpring, AnimatePresence } from 'motion/react';
-import { Layers, Wrench, TerminalSquare, Cpu, Code2, Shield, Database, GitBranch, ChevronDown, Github, Zap, FileText, Globe, Cloud, Briefcase, AlertTriangle, Lock, Eye, Building, Puzzle, Users, Link, Menu, X, Palette, Settings } from 'lucide-react';
+import { motion, useMotionValue, useSpring, AnimatePresence, type Variants } from 'motion/react';
+import { Layers, Wrench, TerminalSquare, Cpu, Code2, Shield, Database, GitBranch, ChevronDown, Zap, FileText, Globe, Cloud, Briefcase, AlertTriangle, Lock, Eye, Building, Puzzle, Users, Link, Menu, X, Palette, Settings } from 'lucide-react';
+import { Github } from './BrandIcons';
 
 const themesList = [
   'theme-bttf', 'theme-retro', 'theme-architect', 'theme-php', 
@@ -487,7 +488,7 @@ function HeroSection() {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 10 },
     visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 15 } }
   };
