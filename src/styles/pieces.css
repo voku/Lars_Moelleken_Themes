@@ -1,46 +1,3 @@
-/* Hero */
-#hero { padding-top: calc(var(--nav) + 20px); padding-bottom: 96px; }
-#hero.theme-architect { padding-top: calc(var(--nav) + 52px); }
-.hero { display: grid; justify-items: center; text-align: center; }
-.hero-name { font-size: clamp(17px, 1.7vw, 22px); font-weight: 600; }
-.hero h1 { margin-top: 10px; font-size: clamp(33px, 6.5vw, 84px); line-height: 1; }
-.hero-lead { max-width: 36em; margin-top: 20px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5; }
-.hero-roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; margin: 12px 0 26px; color: var(--second); font-weight: 600; }
-
-/* Time circuits: a metal box with three displays, the same in every world */
-.circuits {
-  position: relative;
-  width: min(720px, 100%);
-  padding: 12px;
-  background: linear-gradient(#8f949c, #5b6068 3%, #474b53 94%, #2b2e34);
-  border-radius: 10px;
-  box-shadow: 0 18px 50px #000a;
-  color: #fff;
-  font-family: "Inter", sans-serif;
-  font-size: 15px;
-}
-.circuit { padding: 7px 10px 6px; border-bottom: 2px solid #2b2e34; box-shadow: 0 1px #7d828b; }
-.circuit-destination { --led: #ff5a3d; --off: #3a0e08; }
-.circuit-present { --led: #4dff7c; --off: #07300f; }
-.circuit-departed { --led: #ffc02e; --off: #3a2703; }
-.circuit-leds { display: flex; justify-content: center; gap: clamp(5px, 1.6vw, 16px); }
-.led small { display: block; width: max-content; margin: 0 auto 3px; padding: 1px 6px; background: #a3150f; border-radius: 2px; font-size: 10px; font-weight: 600; line-height: 1.3; }
-.led-digits { position: relative; display: block; padding: 5px 7px; background: #0c0c0e; border-radius: 3px; font: italic 700 clamp(15px, 4vw, 27px)/1 "DSEG14 Classic", monospace; }
-.led-digits i { color: var(--off); }
-.led-digits b { position: absolute; inset: 5px 7px; color: var(--led); text-shadow: 0 0 9px color-mix(in srgb, var(--led) 70%, transparent); }
-.circuit-label { width: max-content; margin: 5px auto 0; padding: 1px 12px; background: #17181b; border-radius: 2px; font-size: 12px; font-weight: 600; }
-.circuit-keys { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 4px 4px; }
-.circuit-keys > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.circuit-keys button { min-height: 44px; padding-inline: 13px; background: #e8e6df; color: #1b1c1f; border-radius: 5px; box-shadow: 0 3px #24262b; font-weight: 600; font-variant-numeric: tabular-nums; }
-.circuit-keys button:active { translate: 0 2px; box-shadow: 0 1px #24262b; }
-.circuit-keys button[aria-pressed="true"] { background: #ff5a3d; color: #1c0500; }
-.circuit-keys .engage { min-width: 124px; background: #ffc02e; color: #1c1200; }
-.circuit-keys .engage[aria-disabled="true"] { background: #a5a8ae; }
-.circuits[data-moving] .engage { background: #4dff7c; }
-.circuit-note { min-height: 3em; padding: 8px 4px 0; text-align: left; line-height: 1.5; }
-.time-flash { position: fixed; inset: 0; z-index: 30; background: #dff4ff; pointer-events: none; opacity: 0; animation: time-flash 0.9s ease-out; }
-@keyframes time-flash { 0% { opacity: 0; } 12% { opacity: 0.95; } 22% { opacity: 0.35; } 34% { opacity: 0.9; } 100% { opacity: 0; } }
-
 /* About */
 .about-panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
 .pane { position: relative; }
@@ -82,8 +39,10 @@
   .herd { margin-top: clamp(-190px, -13vw, -90px); }
 }
 .herd svg { display: block; width: 100%; overflow: visible; }
+.herd .herd-defs { position: absolute; width: 0; height: 0; }
 .herd-tall { display: none !important; }
-.herd-ground { fill: color-mix(in srgb, var(--ground) 72%, #000); }
+.herd-ground { fill: url(#herd-fade); }
+.herd-earth { stop-color: color-mix(in srgb, var(--ground) 72%, #000); }
 .herd figcaption { position: relative; margin-top: 14px; color: var(--muted); }
 .elephant { cursor: pointer; }
 .ele-shadow { fill: #0004; }
@@ -101,7 +60,7 @@
 .elephant use { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
 .elephant:hover use { transform: scale(1.04, 0.97) rotate(-1deg); }
 
-.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 20px; }
+.projects { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 20px; }
 .project { display: flex; flex-direction: column; padding: 20px; transition: outline-color 0.3s; outline: 4px solid transparent; }
 .project[data-picked] { outline-color: var(--third); }
 .project h3 a { text-decoration: none !important; }
@@ -219,11 +178,6 @@
 .shell form input::placeholder { color: var(--card-muted); opacity: 0.75; }
 .site-footer { margin-top: 64px; text-align: center; color: var(--muted); }
 
-@media (min-width: 768px) {
-  .circuit { display: flex; flex-direction: row-reverse; align-items: flex-end; justify-content: space-between; }
-  .circuit-label { width: 158px; margin: 0 0 6px; padding-block: 5px; font-size: 13px; text-align: center; }
-}
-
 @media (max-width: 1023px) {
   .domains, .analysis-body { grid-template-columns: minmax(0, 1fr); }
 }
@@ -238,11 +192,4 @@
   .herd-tall .ele-label text { font-size: 26px; }
   .job { grid-template-columns: minmax(0, 1fr); }
   .job-period { margin-bottom: -4px; }
-  .circuits { padding: 8px; }
-  .circuit { padding-inline: 2px; }
-  .led-digits { padding-inline: 5px; }
-  .led-digits b { inset-inline: 5px; }
-  .circuit-keys > div { gap: 5px; }
-  .circuit-keys button { padding-inline: 10px; }
-  .circuit-keys .engage { flex: 1; }
 }

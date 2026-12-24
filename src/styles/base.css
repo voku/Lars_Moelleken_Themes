@@ -167,7 +167,9 @@ h3 { font-size: calc(23px * var(--scale)); line-height: 1.2; }
   border-radius: 28px;
   box-shadow: 0 8px 28px #0006;
   font: 600 14px/1 "Inter", sans-serif;
+  transition: opacity 0.25s, visibility 0.25s;
 }
+.dock[data-hidden] { opacity: 0; visibility: hidden; }
 .dock > button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 42px; height: 42px; padding-inline: 12px; border-radius: 21px; }
 .dock > button:hover { background: color-mix(in srgb, var(--ink) 16%, transparent); }
 .dock > button[aria-pressed="true"] { background: var(--mark); color: var(--mark-ink); }
@@ -234,6 +236,7 @@ h3 { font-size: calc(23px * var(--scale)); line-height: 1.2; }
 .matrix-actions button[aria-pressed="true"] { background: #f2f3f5; color: #14161c; }
 .matrix-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 6px 14px; padding-block: 5px; }
 .matrix-row > span { font-weight: 600; }
+.matrix-row small { display: block; color: #b9bdc7; font-size: 12.5px; font-weight: 400; }
 .matrix-row > div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .matrix-row button { min-height: 38px; border-radius: 8px; border: 1px solid #ffffff33; font-size: 12.5px; }
 .matrix-row button:hover { border-color: #fff; }
@@ -262,6 +265,7 @@ h3 { font-size: calc(23px * var(--scale)); line-height: 1.2; }
   #resume { --card-mark: #000; --card-ink: #000; --card-muted: #444; --card-line: #bbb; min-height: 0; padding: 0; color: #000; font-size: 11pt; line-height: 1.45; }
   #resume .card::before { content: "Lars Moelleken · suckup.de · github.com/voku"; }
   #resume .card::after { display: none; }
+  #resume :is(h2, h3) { color: #000; text-shadow: none; }
   #resume h2 { margin-top: 10pt; font-size: 24pt; }
   #resume h3 { font-size: 14pt; }
   #resume .section-head { margin-bottom: 18pt; }

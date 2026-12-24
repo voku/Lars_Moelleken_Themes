@@ -2,13 +2,13 @@
 
 Portfolio of Lars Moelleken as a tour through eight worlds. Every section lives in the world that fits its topic, and each one has something to play with.
 
-![The page opens on a time machine with burning tyre tracks](public/social-preview.png)
+![The headline Software Systems Architect, cut into eight slices, each in its own world](public/social-preview.png)
 
 ## The worlds
 
 | Section | World | Try this |
 | --- | --- | --- |
-| Identity | BTTF | Pick a year on the time circuits and hit 88 mph |
+| Identity | All eight | Hover the slices of the headline, or pick one to put the whole page into its world |
 | About | Retro | Read the DOS panels |
 | Architecture | Architect | Drag the slider to take a monolith apart |
 | Open Source | PHP | Compare the elephants, drawn to scale by real Packagist downloads |
@@ -17,7 +17,7 @@ Portfolio of Lars Moelleken as a tour through eight worlds. Every section lives 
 | Cybernetics | Cyberpunk | Raise the PHPStan level and watch the findings pile up |
 | Engineering | Linux | Type `help` in the shell |
 
-The rail on the right puts the whole page into one world, and its last button mixes your own world per section. A locked world is part of the address, for example `?world=linux`, so it can be shared. The browser remembers the last choice.
+The rail on the right does the same from anywhere on the page, and its last button mixes your own world per section. A locked world is part of the address, for example `?world=linux`, so it can be shared. The browser remembers the last choice.
 
 All animation respects `prefers-reduced-motion`, and all fonts are bundled, so the page contacts no third party.
 
@@ -73,6 +73,7 @@ The PHPStan findings are recorded output, not made up. After changing `scripts/p
 1. Register it in `src/themes.ts`.
 2. Give it a block of tokens in `src/styles/worlds.css`. Sections and widgets only use those tokens, so any section works in any world.
 3. Draw its backdrop in `src/scenes/` and list it in `Scene.tsx`. An entry in `seams.ts` shapes the edge with which it cuts into the world above.
+4. Give it a cover for the hero in `src/components/Prism.tsx`.
 
 ## Deployment
 

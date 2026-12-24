@@ -66,10 +66,17 @@ export function Herd({onPick}: {onPick: (slug: string) => void}) {
   const label = `Elephants drawn to scale by downloads: ${projects.map((p) => `${p.title} ${compact(p.downloads)}`).join(', ')}.`;
   return (
     <figure className="herd">
-      <svg viewBox="0 0 1200 560" className="herd-wide" role="img" aria-label={label}>
+      <svg className="herd-defs" aria-hidden="true">
         <ElephantShape />
+        <linearGradient id="herd-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".45" className="herd-earth" />
+          <stop offset="1" className="herd-earth" stopOpacity="0" />
+        </linearGradient>
+      </svg>
+      <svg viewBox="0 0 1200 560" className="herd-wide" role="img" aria-label={label}>
         <path className="herd-ground" d="M-400 500Q400 484 1600 500V700H-400Z" />
         <Elephant project={largest} x={568} ground={506} max={478} onPick={onPick} />
+        <Elephant project={tiny} x={975} ground={510} max={478} onPick={onPick} />
         {line(small, 478, 0, (width, p) => Math.max(width + 6, p.title.length * 7.6 + 6)).map((e) => (
           <Elephant key={e.project.slug} {...e} ground={510} max={478} onPick={onPick} />
         ))}
@@ -77,6 +84,7 @@ export function Herd({onPick}: {onPick: (slug: string) => void}) {
       <svg viewBox="0 0 660 900" className="herd-tall" role="img" aria-label={label}>
         <path className="herd-ground" d="M-60 480Q300 464 720 480V1000H-60Z" />
         <Elephant project={largest} x={16} ground={486} max={472} onPick={onPick} />
+        <Elephant project={tiny} x={446} ground={480} max={472} onPick={onPick} />
         {[0, 1].map((row) =>
           line(small.slice(row * 3, row * 3 + 3), 472, 0, () => 220).map((e) => (
             <Elephant key={e.project.slug} {...e} ground={640 + row * 180} max={472} onPick={onPick} />
@@ -84,7 +92,7 @@ export function Herd({onPick}: {onPick: (slug: string) => void}) {
         )}
       </svg>
       <figcaption>
-        Drawn to scale: the bigger the elephant, the more downloads. {tiny.title} ({compact(tiny.downloads)} downloads) is in there too, at a third of a pixel.
+        Drawn to scale: the bigger the elephant, the more downloads. {tiny.title} is really there, but at this scale it is a third of a pixel tall.
       </figcaption>
     </figure>
   );

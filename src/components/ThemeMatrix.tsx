@@ -1,7 +1,7 @@
 import {useEffect, useRef} from 'react';
 import {Route, Shuffle, X} from 'lucide-react';
 import type {Origin} from '../lib/useWorlds';
-import {randomMap, sections, themeIds, themes, tourMap, uniformMap, type ThemeId, type ThemeMap, type WorldMode} from '../themes';
+import {randomMap, sections, themeIds, themes, tourMap, uniformMap, type ThemeId, type ThemeMap, type WorldId, type WorldMode} from '../themes';
 
 type Props = {map: ThemeMap; mode: WorldMode; onTravel: (map: ThemeMap, origin?: Origin) => void; onClose: () => void};
 
@@ -12,9 +12,12 @@ export function ThemeMatrix({map, mode, onTravel, onClose}: Props) {
     dialog.current!.showModal();
   }, []);
 
-  const row = (name: string, selected: ThemeId | null, pick: (theme: ThemeId) => ThemeMap) => (
+  const row = (name: string, selected: WorldId | null, pick: (theme: ThemeId) => ThemeMap) => (
     <div className="matrix-row" role="group" aria-label={name} key={name}>
-      <span aria-hidden="true">{name}</span>
+      <span aria-hidden="true">
+        {name}
+        {selected === 'all' && <small>{themes.all.name}</small>}
+      </span>
       <div>
         {themeIds.map((id) => (
           <button

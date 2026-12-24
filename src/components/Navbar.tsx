@@ -1,9 +1,9 @@
 import {useRef} from 'react';
 import {Menu, X} from 'lucide-react';
 import {goTo} from '../lib/useWhereabouts';
-import {sections, type SectionId, type ThemeId} from '../themes';
+import {sections, type SectionId, type WorldId} from '../themes';
 
-export function Navbar({theme, reading}: {theme: ThemeId; reading: SectionId}) {
+export function Navbar({theme, reading}: {theme: WorldId; reading: SectionId}) {
   const menu = useRef<HTMLDialogElement>(null);
 
   const links = sections.map((s) => (

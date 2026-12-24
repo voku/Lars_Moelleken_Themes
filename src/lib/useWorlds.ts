@@ -11,7 +11,7 @@ function initialMap(): ThemeMap {
   if (world === 'tour') return tourMap;
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-    if (saved && sections.every((s) => isThemeId(saved[s.id]))) return saved;
+    if (saved && sections.every((s) => isThemeId(saved[s.id]) || saved[s.id] === s.theme)) return saved;
   } catch {
     // Storage is blocked or holds something else: start with the tour.
   }
@@ -52,10 +52,10 @@ export function useWorlds() {
     }
   }, [map]);
 
-  /** Opens the new world as an iris from wherever the visitor clicked. */
-  const travel = useCallback((next: ThemeMap, origin?: Origin) => {
+  /** Opens the new world as an iris from wherever the visitor clicked. The hero has a transition of its own. */
+  const travel = useCallback((next: ThemeMap, origin?: Origin | 'hero') => {
     const change = () => keepPlace(() => flushSync(() => setMap(next)));
-    if (!document.startViewTransition || prefersReducedMotion()) return change();
+    if (origin === 'hero' || !document.startViewTransition || prefersReducedMotion()) return change();
     const root = document.documentElement.style;
     // Keyboard activation reports 0/0, so it opens from the middle.
     root.setProperty('--iris-x', `${origin?.clientX || innerWidth / 2}px`);
