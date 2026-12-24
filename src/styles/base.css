@@ -265,6 +265,7 @@ h3 { font-size: calc(23px * var(--scale)); line-height: 1.2; }
   #resume { --card-mark: #000; --card-ink: #000; --card-muted: #444; --card-line: #bbb; min-height: 0; padding: 0; color: #000; font-size: 11pt; line-height: 1.45; }
   #resume .card::before { content: "Lars Moelleken · suckup.de · github.com/voku"; }
   #resume .card::after { display: none; }
+  #resume :is(h2, h3) { color: #000; text-shadow: none; }
   #resume h2 { margin-top: 10pt; font-size: 24pt; }
   #resume h3 { font-size: 14pt; }
   #resume .section-head { margin-bottom: 18pt; }

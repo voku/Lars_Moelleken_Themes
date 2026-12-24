@@ -39,8 +39,10 @@
   .herd { margin-top: clamp(-190px, -13vw, -90px); }
 }
 .herd svg { display: block; width: 100%; overflow: visible; }
+.herd .herd-defs { position: absolute; width: 0; height: 0; }
 .herd-tall { display: none !important; }
-.herd-ground { fill: color-mix(in srgb, var(--ground) 72%, #000); }
+.herd-ground { fill: url(#herd-fade); }
+.herd-earth { stop-color: color-mix(in srgb, var(--ground) 72%, #000); }
 .herd figcaption { position: relative; margin-top: 14px; color: var(--muted); }
 .elephant { cursor: pointer; }
 .ele-shadow { fill: #0004; }
@@ -58,7 +60,7 @@
 .elephant use { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
 .elephant:hover use { transform: scale(1.04, 0.97) rotate(-1deg); }
 
-.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 20px; }
+.projects { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 20px; }
 .project { display: flex; flex-direction: column; padding: 20px; transition: outline-color 0.3s; outline: 4px solid transparent; }
 .project[data-picked] { outline-color: var(--third); }
 .project h3 a { text-decoration: none !important; }

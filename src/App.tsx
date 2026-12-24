@@ -62,7 +62,7 @@ export default function App() {
         <Cybernetics theme={map.cyberpunk} />
         <Engineering theme={map.engineering} onTravel={travel} />
       </main>
-      <WorldDock theme={map[where.bottom]} reading={map[where.reading]} hidden={where.reading === 'hero'} mode={mode} onTravel={travel} onConfigure={() => setIsConfiguring(true)} />
+      <WorldDock theme={map[where.dock]} reading={map[where.reading]} hidden={where.reading === 'hero'} mode={mode} onTravel={travel} onConfigure={() => setIsConfiguring(true)} />
       {isConfiguring && <ThemeMatrix map={map} mode={mode} onTravel={travel} onClose={() => setIsConfiguring(false)} />}
     </MotionConfig>
   );
