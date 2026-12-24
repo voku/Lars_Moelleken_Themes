@@ -1,0 +1,101 @@
+/*
+ * One block per world. Every section, card and widget is styled with these tokens only,
+ * so any section works in any world.
+ *
+ * --ground/--ink        page background and text
+ * --muted               secondary text on the ground
+ * --mark, --mark-ink    strongest colour, and text on top of it
+ * --second, --third     supporting colours
+ * --card*               the same roles on top of cards
+ */
+
+.theme-bttf {
+  --ground: #0b0620; --ink: #f4eeff; --muted: #c9bbe6;
+  --mark: #ff4df4; --mark-ink: #14062b; --second: #35e8ff; --third: #ff9d3c;
+  --card: #150a35eb; --card-ink: #f4eeff; --card-muted: #c4b5e4; --card-mark: #ff7df7; --card-second: #35e8ff; --card-line: #ff4df466;
+  --card-border: 1px solid var(--card-line); --card-shadow: 0 0 32px #ff4df426; --radius: 10px;
+  --head: "Orbitron", sans-serif; --head-weight: 900; --head-case: uppercase; --body: "Inter", sans-serif; --scale: 1; --leading: 1.6;
+}
+
+.theme-retro {
+  --ground: #0000a8; --ink: #ffffff; --muted: #c9c9e6;
+  --mark: #ffff55; --mark-ink: #0000a8; --second: #55ffff; --third: #ff8f8f;
+  --card: #0000a8; --card-ink: #ffffff; --card-muted: #c9c9e6; --card-mark: #ffff55; --card-second: #55ffff; --card-line: #55ffff;
+  --card-border: 6px double var(--card-line); --card-shadow: 14px 14px 0 #00000080; --radius: 0px;
+  --head: "VT323", monospace; --head-weight: 400; --head-case: none; --body: "VT323", monospace; --scale: 1.28; --leading: 1.25;
+}
+
+.theme-architect {
+  --ground: #fbfcfd; --ink: #0f1b3d; --muted: #46526f;
+  --mark: #1d4ed8; --mark-ink: #ffffff; --second: #35589f; --third: #cc1f3f;
+  --card: #ffffffe6; --card-ink: #0f1b3d; --card-muted: #46526f; --card-mark: #1d4ed8; --card-second: #35589f; --card-line: #1d4ed8;
+  --card-border: 1.5px solid var(--card-line); --card-shadow: none; --radius: 0px;
+  --head: "Barlow Condensed", sans-serif; --head-weight: 600; --head-case: none; --body: "Barlow", sans-serif; --scale: 1.06; --leading: 1.5;
+}
+
+.theme-php {
+  --ground: #39426f; --ink: #ffffff; --muted: #d9dcf0;
+  --mark: #e2e4f3; --mark-ink: #2c3260; --second: #c3c9ea; --third: #ffd98a;
+  --card: #ffffff; --card-ink: #232531; --card-muted: #565b73; --card-mark: #4f5b93; --card-second: #4f5b93; --card-line: #c9cde4;
+  --card-border: 0 solid var(--card-line); --card-shadow: 0 10px 0 #232a4f66; --radius: 14px;
+  --head: "Fira Sans", sans-serif; --head-weight: 700; --head-case: none; --body: "Fira Sans", sans-serif; --scale: 1; --leading: 1.6;
+}
+
+.theme-resume {
+  --ground: #2a3444; --ink: #ffffff; --muted: #d0d7e2;
+  --mark: #9fd3f7; --mark-ink: #16202e; --second: #b7c3d4; --third: #ffc9a3;
+  --card: #ffffff; --card-ink: #1b1d21; --card-muted: #565b64; --card-mark: #0b5c8f; --card-second: #46525f; --card-line: #d5d9df;
+  --card-border: 0 solid var(--card-line); --card-shadow: 0 2px 3px #0005, 0 22px 44px #0006; --radius: 2px;
+  --head: "Source Serif 4", serif; --head-weight: 600; --head-case: none; --body: "Source Serif 4", serif; --scale: 1.05; --leading: 1.55;
+}
+
+.theme-intel {
+  --ground: #191b12; --ink: #ece7d3; --muted: #c5c3a8;
+  --mark: #ff7566; --mark-ink: #1c0905; --second: #c1cb94; --third: #e9c662;
+  --card: #dccca4; --card-ink: #231e12; --card-muted: #544a31; --card-mark: #a11c12; --card-second: #4b5227; --card-line: #a8956280;
+  --card-border: 1px solid var(--card-line); --card-shadow: 0 14px 26px #0009; --radius: 3px;
+  --head: "Special Elite", monospace; --head-weight: 400; --head-case: uppercase; --body: "Courier Prime", monospace; --scale: 1.03; --leading: 1.6;
+}
+
+.theme-cyberpunk {
+  --ground: #0a0a0c; --ink: #f6f5e6; --muted: #c6c5b8;
+  --mark: #fcee0a; --mark-ink: #0a0a0c; --second: #00f0ff; --third: #ff5c8d;
+  --card: #111116f2; --card-ink: #f6f5e6; --card-muted: #b9b8ab; --card-mark: #fcee0a; --card-second: #00f0ff; --card-line: #fcee0a;
+  --card-border: 0 solid var(--card-line); --card-shadow: none; --radius: 0px;
+  --head: "Chakra Petch", sans-serif; --head-weight: 700; --head-case: uppercase; --body: "Chakra Petch", sans-serif; --scale: 1.03; --leading: 1.55;
+}
+
+.theme-linux {
+  --ground: #020602; --ink: #b7f7c4; --muted: #86cf96;
+  --mark: #33ff66; --mark-ink: #021004; --second: #6fe0c0; --third: #e6f56a;
+  --card: #030b05f0; --card-ink: #b7f7c4; --card-muted: #86cf96; --card-mark: #33ff66; --card-second: #6fe0c0; --card-line: #1f8a3d;
+  --card-border: 1px solid var(--card-line); --card-shadow: 0 0 60px #33ff661f; --radius: 6px;
+  --head: "JetBrains Mono", monospace; --head-weight: 700; --head-case: none; --body: "JetBrains Mono", monospace; --scale: 0.95; --leading: 1.65;
+}
+
+/* What tokens cannot say */
+
+.theme-bttf :is(h1, h2) { text-shadow: 0 0 28px #ff4df4aa; }
+
+.theme-retro h2 { text-shadow: 3px 3px 0 #000; }
+
+.theme-linux :is(h1, h2) { color: var(--mark); text-shadow: 0 0 18px #33ff6699; }
+
+/* A notch in the corner, with the outline following the cut. */
+.theme-cyberpunk .card {
+  --cut: 22px;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  border-left: 5px solid var(--card-line);
+}
+.theme-cyberpunk .card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 90px;
+  height: 5px;
+  background: var(--second);
+}
+
+.theme-architect .card { outline: 1px solid #1d4ed840; outline-offset: 5px; }
