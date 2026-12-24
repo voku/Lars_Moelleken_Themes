@@ -1,0 +1,45 @@
+{
+  "fetchedAt": "2026-12-24",
+  "packages": {
+    "portable-ascii": {
+      "downloads": 562990728,
+      "stars": 579,
+      "repository": "https://github.com/voku/portable-ascii"
+    },
+    "portable-utf8": {
+      "downloads": 26706817,
+      "stars": 519,
+      "repository": "https://github.com/voku/portable-utf8"
+    },
+    "anti-xss": {
+      "downloads": 20447326,
+      "stars": 713,
+      "repository": "https://github.com/voku/anti-xss"
+    },
+    "stop-words": {
+      "downloads": 14141638,
+      "stars": 92,
+      "repository": "https://github.com/voku/stop-words"
+    },
+    "simple_html_dom": {
+      "downloads": 10813622,
+      "stars": 898,
+      "repository": "https://github.com/voku/simple_html_dom"
+    },
+    "arrayy": {
+      "downloads": 6233871,
+      "stars": 489,
+      "repository": "https://github.com/voku/Arrayy"
+    },
+    "html-min": {
+      "downloads": 5815196,
+      "stars": 182,
+      "repository": "https://github.com/voku/HtmlMin"
+    },
+    "weather": {
+      "downloads": 237,
+      "stars": 8,
+      "repository": "https://github.com/voku/weather"
+    }
+  }
+}

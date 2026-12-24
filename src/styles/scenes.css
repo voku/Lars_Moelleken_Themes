@@ -1,0 +1,100 @@
+.scene {
+  grid-column: 1;
+  position: relative;
+  background: var(--ground);
+}
+.scene-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.scene:not([data-live]) * { animation-play-state: paused; }
+.scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-shade { position: absolute; inset: 0; background: linear-gradient(#0a0a0cb3, #0a0a0c4d 40%, #0a0a0c66); }
+
+/* BTTF */
+.twinkle { animation: twinkle 3.2s ease-in-out infinite alternate; }
+.twinkle:nth-of-type(18n + 1) { animation-delay: -1.7s; }
+@keyframes twinkle { to { opacity: 0.1; } }
+
+.flame { animation: flicker 0.24s steps(2, jump-none) infinite; }
+.flame-b { animation-delay: -0.12s; }
+@keyframes flicker { from { opacity: 0.95; } to { opacity: 0.25; } }
+
+.lightning { opacity: 0; animation: lightning 9s linear infinite; }
+@keyframes lightning {
+  0%, 60%, 61.4%, 62.6%, 65%, 100% { opacity: 0; }
+  60.4%, 61%, 61.8%, 62.2% { opacity: 1; }
+}
+
+/* Retro: the ░ pattern of a text-mode desktop */
+.dos-desktop {
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(#0000 75%, #1616bc 0) 0 0 / 8px 8px,
+    conic-gradient(#0000 75%, #1616bc 0) 4px 4px / 8px 8px;
+}
+
+/* Architect: a drawing sheet */
+.drawing-sheet {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#1d4ed81f 1px, #0000 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, #1d4ed81f 1px, #0000 1px) 0 0 / 120px 120px,
+    linear-gradient(#1d4ed80f 1px, #0000 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #1d4ed80f 1px, #0000 1px) 0 0 / 24px 24px;
+  color: #35589f;
+  font: 600 13px/1 "Barlow Condensed", sans-serif;
+}
+.drawing-sheet::before { content: ""; position: absolute; inset: 70px 14px 14px; border: 1px solid #1d4ed8; }
+.drawing-sheet::after { content: ""; position: absolute; inset: 88px 32px 32px; border: 2px solid #1d4ed8; }
+.drawing-zones, .drawing-rows { position: absolute; display: flex; justify-content: space-around; }
+.drawing-zones { inset: 71px 32px auto; height: 17px; align-items: center; }
+.drawing-rows { inset: 88px auto 32px 15px; width: 17px; flex-direction: column; align-items: center; }
+@media (max-width: 767px) { .drawing-sheet::before, .drawing-sheet::after, .drawing-zones, .drawing-rows { display: none; } }
+
+/* Resume: daylight falling across a desk */
+.desk {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(112deg, #0000 22%, #ffffff12 22.2% 34%, #0000 34.2% 36%, #ffffff12 36.2% 48%, #0000 48.2% 62%, #ffffff0b 62.2% 70%, #0000 70.2%),
+    linear-gradient(160deg, #35425a, #202836);
+}
+
+/* Cyberpunk */
+.rain {
+  position: absolute;
+  inset: -240px 0 0;
+  background: repeating-linear-gradient(97deg, #0000 0 46px, #9fefff2b 46px 47px, #0000 47px 83px, #9fefff1c 83px 84px);
+  mask: linear-gradient(#0000 0 30%, #000 60%, #0000 62%) 0 0 / 100% 240px;
+  animation: rain 0.7s linear infinite;
+}
+@keyframes rain { to { transform: translate3d(-29px, 240px, 0); } }
+.neon-broken { animation: neon-broken 6s steps(1) infinite; }
+@keyframes neon-broken { 0%, 42%, 46%, 49%, 100% { opacity: 1; } 40%, 44%, 48% { opacity: 0.25; } }
+
+/* Linux: a tube monitor */
+
+.boot-log {
+  position: absolute;
+  inset: 70px 0 0 auto;
+  width: 62ch;
+  color: #33ff66;
+  opacity: 0.34;
+  font: 400 15px/1.7 "JetBrains Mono", monospace;
+  mask: linear-gradient(90deg, #0000, #000 40%);
+}
+.crt {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(#0000 0 2px, #0006 2px 4px),
+    radial-gradient(ellipse at 50% 45%, #0f5a2a66, #0000 65%);
+}
+
+/* Too busy behind text once the content fills the width */
+@media (max-width: 1023px) { .boot-log, .case-string { display: none; } }

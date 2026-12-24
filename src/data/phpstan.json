@@ -1,0 +1,65 @@
+{
+  "version": "2.4.1",
+  "errors": [
+    {
+      "level": 0,
+      "line": 15,
+      "message": "Call to an undefined method Invoice::log()."
+    },
+    {
+      "level": 1,
+      "line": 15,
+      "message": "Variable $subject might not be defined."
+    },
+    {
+      "level": 2,
+      "line": 18,
+      "message": "Call to an undefined method Mail::attach()."
+    },
+    {
+      "level": 3,
+      "line": 26,
+      "message": "Method Invoice::send() should return string but returns bool."
+    },
+    {
+      "level": 4,
+      "line": 22,
+      "message": "Instanceof between Mail and Mail will always evaluate to true."
+    },
+    {
+      "level": 5,
+      "line": 20,
+      "message": "Parameter #1 $level of method Mail::priority() expects int, string given."
+    },
+    {
+      "level": 6,
+      "line": 9,
+      "message": "Method Invoice::send() has parameter $mailer with no type specified."
+    },
+    {
+      "level": 7,
+      "line": 36,
+      "message": "Cannot access property $email on Customer|int."
+    },
+    {
+      "level": 8,
+      "line": 19,
+      "message": "Cannot access property $email on Customer|null."
+    },
+    {
+      "level": 9,
+      "line": 31,
+      "message": "Cannot access offset 'total' on mixed."
+    },
+    {
+      "level": 9,
+      "line": 31,
+      "message": "Property Invoice::$total (int) does not accept mixed."
+    },
+    {
+      "level": 10,
+      "line": 23,
+      "message": "Cannot call method push() on mixed."
+    }
+  ]
+}
