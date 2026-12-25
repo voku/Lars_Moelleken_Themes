@@ -37,7 +37,7 @@ export function compact(n: number): string {
 export const systemInfo = [
   ['Born', '1987'],
   ['Location', 'Voerde, Germany'],
-  ['Current role', 'Senior Software Developer (PHP) at REMONDIS IT Services GmbH & Co. KG'],
+  ['Current role', 'Senior PHP Developer / Software Architect at REMONDIS IT Services GmbH & Co. KG'],
   ['Tech stack', 'PHP (5–8), MySQL, PostgreSQL, Symfony, REST APIs, JavaScript, CSS3, HTML5, Git, Linux, CI/CD'],
 ];
 
@@ -55,13 +55,12 @@ export const domains = [
   {title: 'System Optimization', items: ['Performance profiling', 'Database query optimization', 'Scalable caching strategies']},
 ];
 
-/** `to: null` means the job is current. */
+/** Same dates as in the CV (voku/Lars_Moelleken_CV). `to: null` means the job is current. */
 export const jobs = [
   {
-    title: 'Senior PHP Developer',
+    title: 'Senior PHP Developer / Software Architect',
     company: 'REMONDIS IT Services',
-    period: 'seit 2020',
-    from: 2020,
+    from: {year: 2023, month: 8},
     to: null,
     details: [
       'PHP 8.x, Symfony, Docker, Kubernetes, CI/CD, GitHub Actions',
@@ -74,9 +73,8 @@ export const jobs = [
   {
     title: 'Senior Developer',
     company: 'IONOS',
-    period: '2018–2020',
-    from: 2018,
-    to: 2020,
+    from: {year: 2023, month: 2},
+    to: {year: 2023, month: 8},
     details: [
       'PHP 8.x, Symfony, Laravel, Microservices, Docker, CI/CD',
       'REST APIs, PostgreSQL, Redis, Scalable Architecture',
@@ -87,9 +85,8 @@ export const jobs = [
   {
     title: 'PHP Developer',
     company: 'MEERX',
-    period: '2013–2018',
-    from: 2013,
-    to: 2018,
+    from: {year: 2017, month: 6},
+    to: {year: 2023, month: 2},
     details: ['PHP, Symfony, MySQL, REST API, Git, Composer', 'OOP, Design Patterns, Clean Code, PHPUnit'],
     impact: 'Aufbau solider Backend-Fundamente und API-first-Entwicklung in Kundenprojekten',
   },
