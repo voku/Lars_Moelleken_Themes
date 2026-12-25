@@ -1,7 +1,7 @@
 export const themeIds = ['bttf', 'retro', 'architect', 'php', 'resume', 'intel', 'cyberpunk', 'linux'] as const;
 export type ThemeId = (typeof themeIds)[number];
 
-/** The hero can also show all of them at once, see components/Prism.tsx. */
+/** The hero can also show all of them at once, see sections/Hero.tsx. */
 export type WorldId = ThemeId | 'all';
 
 /** `ground` and `mark` paint the swatches; everything else about a theme lives in styles/worlds.css. */

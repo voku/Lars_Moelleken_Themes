@@ -52,10 +52,10 @@ export function useWorlds() {
     }
   }, [map]);
 
-  /** Opens the new world as an iris from wherever the visitor clicked. The hero has a transition of its own. */
-  const travel = useCallback((next: ThemeMap, origin?: Origin | 'hero') => {
+  /** Opens the new world as an iris from wherever the visitor clicked. */
+  const travel = useCallback((next: ThemeMap, origin?: Origin) => {
     const change = () => keepPlace(() => flushSync(() => setMap(next)));
-    if (origin === 'hero' || !document.startViewTransition || prefersReducedMotion()) return change();
+    if (!document.startViewTransition || prefersReducedMotion()) return change();
     const root = document.documentElement.style;
     // Keyboard activation reports 0/0, so it opens from the middle.
     root.setProperty('--iris-x', `${origin?.clientX || innerWidth / 2}px`);
