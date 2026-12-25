@@ -1,12 +1,9 @@
-import {useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode} from 'react';
-import {prefersReducedMotion} from '../lib/useWorlds';
+import {useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode} from 'react';
+import {lockup, type Lockup} from '../lib/lockup';
 import {BttfScene} from '../scenes/BttfScene';
 import {Skyline} from '../scenes/CyberpunkScene';
 import {ArchitectScene, LinuxScene, PhpScene, RetroScene} from '../scenes/QuietScenes';
 import {themeIds, themes, type ThemeId, type WorldId} from '../themes';
-
-/** The first word has as many letters as there are worlds, so every world starts with one of its own. */
-const words = ['SOFTWARE', 'SYSTEMS', 'ARCHITECT'];
 
 /** Share of the width that the slice under the pointer takes. */
 const WIDE = 0.44;
@@ -22,7 +19,7 @@ const covers: Record<ThemeId, ReactNode> = {
     </>
   ),
   resume: <div className="cover-paper" />,
-  intel: <span className="cover-stamp">Declassified</span>,
+  intel: null,
   cyberpunk: <Skyline />,
   linux: <LinuxScene />,
 };
@@ -34,18 +31,42 @@ function edgesOf(wide: number | null, share: number) {
   return themeIds.map((_, i) => narrow * i + (wide !== null && i > wide ? share - narrow : 0));
 }
 
-function Headline() {
+/** The letters are the same in every world. Only what they are made of changes, see styles/prism.css. */
+function Headline({block}: {block: Lockup}) {
+  const {cap, left, right, lines} = block;
   return (
-    <svg className="prism-headline">
-      {words.map((word, row) => (
-        <g key={word} style={{'--row': row} as CSSProperties}>
-          {[...word].map((letter, i) => (
-            <text key={i} x={`${((i + 0.5) / word.length) * 100}%`}>{letter}</text>
-          ))}
-        </g>
+    <svg className="prism-headline" style={{fontSize: block.size, '--unit': `${cap / 100}px`} as CSSProperties}>
+      <g className="prism-guides">
+        {lines.map(({text, y}) => (
+          <path key={text} d={`M0 ${y - cap}H9999M0 ${y}H9999`} />
+        ))}
+        <path d={`M${left} 0V9999M${right} 0V9999`} />
+      </g>
+      {lines.map(({text, x, y, stretch, spacing}) => (
+        <text key={text} x={x} y={y} style={{fontStretch: `${stretch}%`, letterSpacing: spacing}}>{text}</text>
       ))}
     </svg>
   );
+}
+
+/** Follows the size of the hero and sets the headline to fit. */
+function useLockup() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [block, setBlock] = useState<Lockup | null>(null);
+  useLayoutEffect(() => {
+    const fit = () => {
+      const {clientWidth: width, clientHeight: height} = ref.current!;
+      const side = Math.max(16, width * 0.032);
+      const top = Math.max(20, height * 0.075);
+      const bottom = Math.max(width < 1024 ? 96 : 46, height * 0.11);
+      setBlock(lockup({left: side, top, width: width - 2 * side, height: height - top - bottom}));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(ref.current!);
+    return () => observer.disconnect();
+  }, []);
+  return {ref, block};
 }
 
 /**
@@ -57,29 +78,35 @@ export function Prism({world, onEnter}: {world: WorldId; onEnter: (theme: ThemeI
   const [wide, setWide] = useState<number | null>(null);
   const split = world === 'all';
 
-  // Fan through the worlds once, to show that there is something to touch.
-  useEffect(() => {
-    if (!split || prefersReducedMotion()) return;
-    const timers = [...themeIds, null].map((_, i) => setTimeout(() => setWide(i < themeIds.length ? i : null), 900 + i * 380));
-    const stop = () => timers.forEach(clearTimeout);
-    addEventListener('pointermove', stop, {once: true});
-    addEventListener('keydown', stop, {once: true});
-    return () => {
-      stop();
-      removeEventListener('pointermove', stop);
-      removeEventListener('keydown', stop);
-    };
-  }, [split]);
-
+  // On arrival, one world after the other slides over the same headline. The buttons are in place from the start.
+  const [arriving] = useState(split);
+  const {ref, block} = useLockup();
   const edges = split ? edgesOf(wide, WIDE) : edgesOf(themeIds.indexOf(world), 1);
 
   return (
-    <div className="prism" data-split={split || undefined} onPointerLeave={() => setWide(null)}>
+    <div ref={ref} className="prism" data-split={split || undefined} data-arriving={arriving || undefined} onPointerLeave={() => setWide(null)}>
+      <svg className="prism-inks" aria-hidden="true">
+        <linearGradient id="ink-bttf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".25" stopColor="#ffe45c" />
+          <stop offset=".58" stopColor="#ff8a3c" />
+          <stop offset=".8" stopColor="#ff3d9a" />
+        </linearGradient>
+        <pattern id="ink-linux" width="6" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 0h6v3.6H0z" fill="#33ff66" />
+          <path d="M0 3.6h6v1.4H0z" fill="#1fae46" />
+        </pattern>
+        {/* Rubber stamp: the ink did not reach the paper everywhere. */}
+        <filter id="ink-stamp" x="0" y="0" width="1" height="1">
+          <feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="3" seed="7" />
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 0 0 0 7.9" />
+          <feComposite in="SourceGraphic" operator="in" />
+        </filter>
+      </svg>
       {themeIds.map((id, i) => (
-        <div key={id} aria-hidden="true" className={`slice theme-${id}`} style={{'--x': `${edges[i] * 100}%`} as CSSProperties}>
+        <div key={id} aria-hidden="true" className={`slice theme-${id}`} style={{'--x': `${edges[i] * 100}%`, '--i': i} as CSSProperties}>
           <div className="slice-picture">
             {covers[id]}
-            <Headline />
+            {block && <Headline block={block} />}
           </div>
           <span className="slice-name">{themes[id].name}</span>
         </div>

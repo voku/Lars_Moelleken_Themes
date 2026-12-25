@@ -1,34 +1,36 @@
-#hero { display: flex; flex-direction: column; align-items: stretch; height: 100svh; min-height: 620px; padding-block: var(--nav) 0; }
+#hero { display: flex; flex-direction: column; align-items: stretch; min-height: max(100svh, 620px); padding-block: var(--nav) 0; }
 /* Keeps the text readable on a busy backdrop. With all eight, the next world cuts in here instead. */
 #hero:not(.theme-all) { background: color-mix(in srgb, var(--ground) 84%, transparent); }
 
-.prism { position: relative; flex: 1; overflow: hidden; container-type: size; background: #000; }
+.prism { position: relative; flex: 1 0 340px; overflow: hidden; container-type: size; background: #000; }
 
 .slice, .slice-picture { position: absolute; inset: 0; transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.25, 1); }
 .slice { overflow: hidden; transform: translateX(var(--x)); background: var(--ground); }
 .slice-picture { transform: translateX(calc(-1 * var(--x))); }
 .prism[data-split] .slice + .slice { box-shadow: 0 0 28px #0008; }
 
-/* --size is the height of a capital letter. It is the same in every font. */
-.prism-headline {
-  --size: min(10.4cqw, 21cqh);
-  --tall: 1;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--ink);
-  font-family: var(--head);
-  font-weight: var(--head-weight);
-  font-size: calc(var(--size) / var(--cap));
-  text-anchor: middle;
+/* On arrival, every world slides in from the right and stops at its own slice. */
+@media (prefers-reduced-motion: no-preference) {
+  .prism[data-arriving] .slice + .slice, .prism[data-arriving] .slice + .slice .slice-picture {
+    animation: arrive 0.85s cubic-bezier(0.22, 0.8, 0.2, 1) calc(0.25s + var(--i) * 0.13s) backwards;
+  }
+  .prism[data-arriving] .slice { --from: 100%; }
+  .prism[data-arriving] .slice-picture { --from: -100%; }
 }
-.prism-headline g {
-  --lead: calc(var(--size) * var(--tall) * 1.36);
-  transform: translateY(calc(48cqh + var(--size) * var(--tall) / 2 + (var(--row) - 1) * var(--lead))) scaleY(var(--tall));
+@keyframes arrive { from { transform: translateX(var(--from)); } }
+
+@font-face {
+  font-family: "Archivo";
+  src: url("@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: block;
 }
-.prism-headline text { transform: scaleX(var(--stretch)); transform-box: fill-box; transform-origin: center; }
-@media (max-aspect-ratio: 1) { .prism-headline { --tall: 1.7; } }
+
+.prism-headline { position: absolute; inset: 0; width: 100%; height: 100%; font-family: "Archivo", sans-serif; font-weight: 800; fill: var(--ink); }
+.prism-headline text { white-space: pre; }
+.prism-guides { display: none; }
+.prism-inks { position: absolute; width: 0; height: 0; }
 
 .slice-name { position: absolute; left: 16px; bottom: 14px; color: var(--ink); font: 600 16px/1 var(--body); }
 .prism:not([data-split]) .slice-name { display: none; }
@@ -36,17 +38,20 @@
 .slice-button { position: absolute; inset-block: 0; }
 .slice-button:focus-visible { outline: 4px solid #fff; outline-offset: -8px; box-shadow: inset 0 0 0 9px #000; }
 
-/* Covers that differ from the backdrop of their world */
-.slice.theme-bttf { --ink: #ff7df7; }
-.slice.theme-architect { --ink: #1d4ed8; }
+/* What the letters are made of. --unit is a hundredth of their height. */
+.slice.theme-bttf text { fill: url(#ink-bttf); }
+.slice.theme-retro { --ink: #ffff55; }
+.slice.theme-retro .prism-headline { filter: drop-shadow(calc(5 * var(--unit)) calc(5 * var(--unit)) 0 #00003c); }
+.slice.theme-architect text { fill: #e8effd; stroke: #1d4ed8; stroke-width: calc(3.4 * var(--unit)); paint-order: stroke; }
+.slice.theme-architect .prism-guides { display: block; fill: none; stroke: #1d4ed8; stroke-width: 1; stroke-dasharray: 9 5; opacity: 0.55; }
 .slice.theme-resume { --ground: #ffffff; --ink: #1b1d21; }
 .slice.theme-intel { --ground: #dccca4; --ink: #231e12; }
+.slice.theme-intel .prism-headline { fill: #b3261b; filter: url(#ink-stamp); }
 .slice.theme-cyberpunk { --ground: #fcee0a; --ink: #0a0a0c; }
-.slice.theme-linux { --ink: #33ff66; }
+.slice.theme-linux text { fill: url(#ink-linux); }
 
-.cover-elephant { position: absolute; right: -6%; bottom: -14%; width: 74%; opacity: 0.3; }
+.cover-elephant { position: absolute; right: -6%; bottom: -14%; width: 74%; opacity: 0.1; }
 .cover-paper { position: absolute; inset: 0; background: repeating-linear-gradient(#0000 0 31px, #cfe0ee 31px 32px); }
-.cover-stamp { position: absolute; left: 36%; top: 62%; padding: 10px 24px 4px; border: 8px solid; border-radius: 8px; color: #c22d20; opacity: 0.32; rotate: -12deg; font: 400 9cqw/1 "Special Elite", monospace; text-transform: uppercase; }
 .cover-skyline { position: absolute; inset: auto 0 0; width: 100%; height: 12%; fill: #0a0a0c; }
 .slice.theme-cyberpunk .slice-name { padding: 5px 9px; margin: -5px -9px; background: #0a0a0c; color: #fcee0a; }
 /* The frame belongs around a page, not through a headline */
@@ -57,8 +62,9 @@
 .hero-hint p { color: var(--muted); }
 .hero-hint .button { min-height: 40px; margin-top: 8px; }
 
+@media (min-width: 1024px) and (max-height: 800px) { .hero-text { padding-block: 20px 84px; } }
 @media (max-width: 1023px) {
   .hero-text { grid-template-columns: minmax(0, 1fr); padding-block: 18px 96px; font-size: 15.5px; }
-  .slice-name { left: 50%; bottom: 12px; translate: -50%; writing-mode: vertical-rl; }
+  .slice-name { left: 6.25cqw; bottom: 12px; translate: -50%; writing-mode: vertical-rl; }
 }
 @media (max-width: 1023px) and (min-width: 600px) { .hero-text { grid-template-columns: 1fr 1fr; } .hero-text > :nth-child(2) { grid-row: span 2; } }
