@@ -8,7 +8,7 @@ Portfolio of Lars Moelleken as a tour through eight worlds. Every section lives 
 
 | Section | World | Try this |
 | --- | --- | --- |
-| Identity | All eight | Hover the slices of the headline, or pick one to put the whole page into its world |
+| Identity | All eight | Hover the slices of the headline, or pick one to put the whole page into its world. The letters keep their shape, only the material changes |
 | About | Retro | Read the DOS panels |
 | Architecture | Architect | Drag the slider to take a monolith apart |
 | Open Source | PHP | Compare the elephants, drawn to scale by real Packagist downloads |
@@ -73,7 +73,7 @@ The PHPStan findings are recorded output, not made up. After changing `scripts/p
 1. Register it in `src/themes.ts`.
 2. Give it a block of tokens in `src/styles/worlds.css`. Sections and widgets only use those tokens, so any section works in any world.
 3. Draw its backdrop in `src/scenes/` and list it in `Scene.tsx`. An entry in `seams.ts` shapes the edge with which it cuts into the world above.
-4. Give it a cover for the hero in `src/components/Prism.tsx`.
+4. Give it a cover for the hero in `src/components/Prism.tsx`, and say what its letters are made of in `src/styles/prism.css`.
 
 ## Deployment
 

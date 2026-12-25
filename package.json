@@ -12,6 +12,7 @@
     "stats": "node scripts/update-packagist.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/chakra-petch": "^5.3.1",
