@@ -12,6 +12,8 @@ const run = (...args) => spawnSync(phpstan, args, {encoding: 'utf8'}).stdout;
 const errors = [];
 for (let level = 0; level <= 10; level++) {
   const report = JSON.parse(run('analyse', '--no-progress', '--error-format=json', '-l', String(level), file));
+  // Finding mistakes is the point here, but a failed analysis must not replace the recording.
+  if (report.errors.length > 0) throw new Error(`PHPStan failed at level ${level}: ${report.errors.join(' ')}`);
   for (const {line, message} of Object.values(report.files).flatMap((f) => f.messages)) {
     if (!errors.some((e) => e.line === line && e.message === message)) errors.push({level, line, message});
   }

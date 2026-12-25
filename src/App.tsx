@@ -14,11 +14,11 @@ import {Hero} from './sections/Hero';
 import {OpenSource} from './sections/OpenSource';
 import {Resume} from './sections/Resume';
 import {WhyMe} from './sections/WhyMe';
-import {sections, themes, type ThemeId, type ThemeMap} from './themes';
+import {sections, themes, tourMap, uniformMap, type ThemeMap, type WorldId} from './themes';
 
 /** Neighbouring sections with the same theme share one backdrop, so a locked world has no seams. */
 function groupScenes(map: ThemeMap) {
-  const groups: {theme: ThemeId; first: number; last: number}[] = [];
+  const groups: {theme: WorldId; first: number; last: number}[] = [];
   sections.forEach(({id}, i) => {
     const previous = groups.at(-1);
     if (previous?.theme === map[id]) previous.last = i;
@@ -49,7 +49,11 @@ export default function App() {
         {groupScenes(map).map((group) => (
           <Scene key={`scene-${group.first}-${group.theme}`} {...group} />
         ))}
-        <Hero theme={map.hero} />
+        <Hero
+          theme={map.hero}
+          onEnter={(theme) => travel(uniformMap(theme), 'hero')}
+          onSplit={() => travel(mode.kind === 'locked' ? tourMap : {...map, hero: 'all'}, 'hero')}
+        />
         <About theme={map.about} />
         <Domains theme={map.domains} />
         <OpenSource theme={map.opensource} />
@@ -58,7 +62,7 @@ export default function App() {
         <Cybernetics theme={map.cyberpunk} />
         <Engineering theme={map.engineering} onTravel={travel} />
       </main>
-      <WorldDock theme={map[where.bottom]} reading={map[where.reading]} mode={mode} onTravel={travel} onConfigure={() => setIsConfiguring(true)} />
+      <WorldDock theme={map[where.dock]} reading={map[where.reading]} hidden={where.reading === 'hero'} mode={mode} onTravel={travel} onConfigure={() => setIsConfiguring(true)} />
       {isConfiguring && <ThemeMatrix map={map} mode={mode} onTravel={travel} onClose={() => setIsConfiguring(false)} />}
     </MotionConfig>
   );

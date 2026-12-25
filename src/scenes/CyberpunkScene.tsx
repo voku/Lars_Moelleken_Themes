@@ -27,6 +27,15 @@ const layers = [
 
 const tones = ['#fcee0a', '#00f0ff', '#ff2a6d', '#fcee0a'];
 
+/** The two front rows as a low silhouette. */
+export const Skyline = () => (
+  <svg viewBox="0 200 1600 700" preserveAspectRatio="none" className="cover-skyline">
+    {[1, 2].map((row) => (
+      <path key={row} opacity={row === 1 ? 0.3 : 1} d={layers[row].towers.map((t) => `M${t.x} 900V${t.y}h${t.w}V900Z`).join('')} />
+    ))}
+  </svg>
+);
+
 const signs = [
   {x: 118, y: 330, text: 'PHP', color: '#00f0ff'},
   {x: 1398, y: 300, text: 'UTF8', color: '#ff2a6d'},

@@ -7,15 +7,17 @@ export type Whereabouts = {
   /** Section being read. */
   reading: SectionId;
   /** Section under the dock. */
-  bottom: SectionId;
+  dock: SectionId;
 };
 
-const start: Whereabouts = {top: 'hero', reading: 'hero', bottom: 'hero'};
+const start: Whereabouts = {top: 'hero', reading: 'hero', dock: 'hero'};
 
 function locate(): Whereabouts {
   const tops = sections.map((s) => document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity);
   const at = (y: number) => sections[Math.max(0, tops.filter((top) => top <= y).length - 1)].id;
-  return {top: at(28), reading: at(innerHeight * 0.45), bottom: at(innerHeight - 40)};
+  // The dock is a rail at half height on wide screens and a pill at the bottom otherwise, see styles/base.css.
+  const dock = matchMedia('(min-width: 1024px)').matches ? innerHeight / 2 : innerHeight - 40;
+  return {top: at(28), reading: at(innerHeight * 0.45), dock: at(dock)};
 }
 
 export function useWhereabouts(): Whereabouts {
@@ -27,7 +29,7 @@ export function useWhereabouts(): Whereabouts {
       frame ||= requestAnimationFrame(() => {
         frame = 0;
         const next = locate();
-        setWhere((prev) => (prev.top === next.top && prev.reading === next.reading && prev.bottom === next.bottom ? prev : next));
+        setWhere((prev) => (prev.top === next.top && prev.reading === next.reading && prev.dock === next.dock ? prev : next));
       });
     };
     update();
