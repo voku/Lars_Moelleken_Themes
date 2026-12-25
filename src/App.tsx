@@ -51,8 +51,8 @@ export default function App() {
         ))}
         <Hero
           theme={map.hero}
-          onEnter={(theme) => travel(uniformMap(theme), 'hero')}
-          onSplit={() => travel(mode.kind === 'locked' ? tourMap : {...map, hero: 'all'}, 'hero')}
+          onEnter={(theme, event) => travel(uniformMap(theme), event)}
+          onLeave={(event) => travel(mode.kind === 'locked' ? tourMap : {...map, hero: 'all'}, event)}
         />
         <About theme={map.about} />
         <Domains theme={map.domains} />
