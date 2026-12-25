@@ -1,5 +1,6 @@
 import {useRef, useState, type MouseEvent} from 'react';
 import {WorldCards} from '../components/WorldCards';
+import {compact, totalDownloads} from '../content';
 import {themes, type ThemeId, type WorldId} from '../themes';
 
 type Props = {
@@ -26,12 +27,13 @@ export function Hero({theme, onEnter, onLeave}: Props) {
           <p className="hero-name">Lars Moelleken (voku)</p>
           <div className="hero-headline">
             <h1 id="hero-title">
-              <span>Software </span><span>Systems </span><span>Architect</span>
+              <span><span>Senior PHP </span><span>Developer </span></span>
+              <span><span>&amp; Software </span><span>Architect</span></span>
             </h1>
           </div>
           <div className="hero-lead">
             <p>Specializing in legacy modernization, developer tooling, and maintainable engineering systems.</p>
-            <p>Open Source Maintainer, Engineering Workflow Designer</p>
+            <p>Open Source Maintainer ({compact(totalDownloads)} downloads), Engineering Workflow Designer</p>
           </div>
         </div>
       </div>

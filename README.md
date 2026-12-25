@@ -2,7 +2,7 @@
 
 Portfolio of Lars Moelleken as a tour through eight worlds. Every section lives in the world that fits its topic, and each one has something to play with.
 
-![The headline Software Systems Architect above eight cards, one for every world](public/social-preview.png)
+![The headline Senior PHP Developer &amp; Software Architect above eight cards, one for every world](public/social-preview.png)
 
 ## The worlds
 

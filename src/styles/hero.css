@@ -22,7 +22,7 @@
  * Within it, every typeface gets as large as its longest line allows.
  */
 #hero-title {
-  --line: min(100cqw / 8.9, 16.5svh, 148px);
+  --line: min(100cqw / 10.7, 16.5svh, 148px);
   margin: calc(var(--line) * 0.06) 0 calc(var(--line) * 0.14) -0.03em;
   font-family: var(--head);
   font-weight: var(--head-weight);
@@ -33,7 +33,7 @@
   text-shadow: none;
   white-space: nowrap;
 }
-#hero-title span:last-child { display: block; }
+#hero-title > span { display: block; }
 
 .hero-lead { display: grid; grid-template-columns: 3fr 2fr; gap: 8px 56px; font: 400 18px/27px "Inter", sans-serif; }
 .hero-lead p:last-child { color: var(--muted); }
@@ -71,7 +71,7 @@
 .world-paper i:last-child { width: 64%; }
 .world-stamp { position: absolute; left: 50%; top: 50%; padding: 9px 12px 4px; border: 4px solid; border-radius: 6px; color: #b3261b; translate: -50% -50%; rotate: -14deg; font: 400 24px/1 "Special Elite", monospace; text-align: center; text-transform: uppercase; }
 .cover-skyline { position: absolute; inset: auto 0 0; width: 300%; height: 78%; fill: #0a0a0c; }
-.world-boot { position: absolute; inset: 14px 0 0 14px; color: #33ff66; font: 400 14px/1.5 "JetBrains Mono", monospace; white-space: pre; }
+.world-boot { position: absolute; inset: 14px 0 0 14px; transform-origin: 0 0; color: #33ff66; font: 400 14px/1.5 "JetBrains Mono", monospace; white-space: pre; }
 .world.theme-linux .world-picture { mask: linear-gradient(#000 70%, #0000); }
 
 .hero-hint { flex: none; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; box-sizing: border-box; min-height: 148px; padding-block: 16px 92px; font: 400 16px/24px "Inter", sans-serif; }
@@ -79,8 +79,8 @@
 
 @media (max-width: 1023px) { .worlds { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; height: clamp(250px, 36svh, 380px); } }
 @media (max-width: 767px) {
-  #hero-title { --line: min(100cqw / 4.6, 13svh); font-size: min(100cqw / var(--fit-word), var(--line) * var(--tall)); }
-  #hero-title span { display: block; }
+  #hero-title { --line: min(100cqw / 5.5, 10.5svh); font-size: min(100cqw / var(--fit-word), var(--line) * var(--tall)); }
+  #hero-title span span { display: block; }
   .hero-name { font-size: 18px; }
   .hero-lead { grid-template-columns: minmax(0, 1fr); font-size: 16.5px; line-height: 25px; }
   .worlds { height: 250px; }
