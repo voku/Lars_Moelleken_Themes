@@ -15,7 +15,7 @@ export function Resume({theme}: {theme: ThemeId}) {
     <Section id="resume" theme={theme}>
       <div className="card sheet">
         <SectionHead id="resume" title="Professional Experience">
-          <p lang="de">20+ Jahre Erfahrung in der Entwicklung geschäftskritischer Systeme. Fokus auf Legacy-Modernisierung, Architektur-Entscheidungen und nachhaltige Codequalität.</p>
+          <p lang="de">20+ Jahre Erfahrung in der IT. Fokus auf geschäftskritische Systeme, Legacy-Modernisierung, Architektur-Entscheidungen und nachhaltige Codequalität.</p>
         </SectionHead>
 
         <div className="career" aria-hidden="true">

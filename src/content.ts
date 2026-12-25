@@ -78,7 +78,7 @@ export const jobs = [
     details: [
       'PHP 8.x, Symfony, Laravel, Microservices, Docker, CI/CD',
       'REST APIs, PostgreSQL, Redis, Scalable Architecture',
-      'PHPUnit, Static Analysis, Team Lead, Agile/Scrum',
+      'PHPUnit, Static Analysis, Agile/Scrum',
     ],
     impact: 'Ausbau wartbarer Service-Strukturen für skalierbare Hosting-nahe Workflows',
   },
