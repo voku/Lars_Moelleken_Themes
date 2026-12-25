@@ -83,7 +83,7 @@
 .career div:last-child { background: var(--card-mark); color: var(--card); }
 .career span, .career b { display: block; }
 .career span { font-size: 0.85em; }
-.job { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 24px; padding-block: 26px; border-top: 1px solid var(--card-line); break-inside: avoid; }
+.job { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 24px; padding-block: 26px; border-top: 1px solid var(--card-line); break-inside: avoid; }
 .job-period { color: var(--card-muted); }
 .job-company { font-size: 1.1em; color: var(--card-mark); }
 .job ul { margin: 12px 0; list-style: disc; padding-left: 1.2em; }
